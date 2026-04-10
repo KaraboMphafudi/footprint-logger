@@ -1,0 +1,147 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footprint Logger - Track Your Carbon Footprint</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="authForms">
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" data-tab="login">Login</button>
+                        <button class="tab-btn" data-tab="register">Register</button>
+                    </div>
+                    <form id="loginForm">
+                        <h3>Login</h3>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit">Login</button>
+                    </form>
+                    <form id="registerForm" style="display:none">
+                        <h3>Register</h3>
+                        <input type="text" placeholder="Username" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <header>
+            <h1>🌍 Footprint Logger</h1>
+            <div class="header-controls">
+                <span id="userStatus">Guest Mode</span>
+                <button id="authBtn" class="btn-secondary">Login / Register</button>
+                <button id="logoutBtn" class="btn-secondary" style="display:none">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Activity Form -->
+            <section class="activity-form">
+                <h2>Log Activity</h2>
+                <div class="form-group">
+                    <select id="activityType">
+                        <option value="car">🚗 Car Travel (per km)</option>
+                        <option value="meat">🥩 Meat Consumption (per meal)</option>
+                        <option value="electricity">💡 Electricity Use (per kWh)</option>
+                    </select>
+                    <input type="number" id="quantity" placeholder="Quantity" step="any" value="1">
+                    <button id="addActivityBtn" class="btn-primary">Add +</button>
+                </div>
+                <div id="runningTotal" class="running-total">Total Emissions: 0 kg CO₂</div>
+            </section>
+
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-dashboard="logs">📋 Activity Logs</button>
+                <button class="tab-btn" data-dashboard="stats">📊 Statistics</button>
+                <button class="tab-btn" data-dashboard="insights">💡 Insights & Goals</button>
+            </div>
+
+            <!-- Logs Panel -->
+            <div id="logsPanel" class="dashboard-panel active">
+                <div class="filter-controls">
+                    <label>Filter by category:</label>
+                    <select id="categoryFilter">
+                        <option value="all">All</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="energy">Energy</option>
+                    </select>
+                    <button id="clearLogsBtn" class="btn-danger">Clear All Logs</button>
+                </div>
+                <div id="logsList" class="logs-list">
+                    <p>No activities logged yet. Add your first activity above!</p>
+                </div>
+            </div>
+
+            <!-- Statistics Panel -->
+            <div id="statsPanel" class="dashboard-panel">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Emissions</h3>
+                        <p id="totalEmissions">0 kg</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>This Week</h3>
+                        <p id="weeklyEmissions">0 kg</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Community Avg (Week)</h3>
+                        <p id="communityAvg">0 kg</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Current Streak</h3>
+                        <p id="streak">0 days</p>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+                <div class="weekly-summary">
+                    <h3>Weekly Summary</h3>
+                    <div id="weeklySummaryList"></div>
+                </div>
+            </div>
+
+            <!-- Insights Panel -->
+            <div id="insightsPanel" class="dashboard-panel">
+                <div class="insights-header">
+                    <h3>📈 Weekly Reduction Goal</h3>
+                    <div id="goalProgressContainer">
+                        <div class="progress-bar">
+                            <div id="goalProgressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="goalMessage"></p>
+                    </div>
+                </div>
+                <div class="highest-category">
+                    <h3>🔴 Highest Emission Category</h3>
+                    <p id="highestCategory"></p>
+                </div>
+                <div class="tips-list">
+                    <h3>💚 Personalized Tips</h3>
+                    <ul id="tipsList"></ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
